@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+        
+  <!-- メインページ -->
+  <url>
+    <loc>https://www.snstomo.jp/</loc>
+    <lastmod>2025-10-26T12:00:00Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  
+  <!-- サービス詳細ページ -->
+  <url>
+    <loc>https://www.snstomo.jp/services</loc>
+    <lastmod>2025-10-26T12:00:00Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  
+  <!-- 料金プランページ -->
+  <url>
+    <loc>https://www.snstomo.jp/pricing</loc>
+    <lastmod>2025-10-26T12:00:00Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  
+  <!-- レビューページ -->
+  <url>
+    <loc>https://www.snstomo.jp/reviews</loc>
+    <lastmod>2025-10-26T12:00:00Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- 特徴ページ -->
+  <url>
+    <loc>https://www.snstomo.jp/features</loc>
+    <lastmod>2025-10-26T12:00:00Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- プラットフォームページ -->
+  <url>
+    <loc>https://www.snstomo.jp/platforms</loc>
+    <lastmod>2025-10-26T12:00:00Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- ブログページ -->
+  <url>
+    <loc>https://www.snstomo.jp/blog</loc>
+    <lastmod>2025-10-26T12:00:00Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- FAQページ -->
+  <url>
+    <loc>https://www.snstomo.jp/faq</loc>
+    <lastmod>2025-10-26T12:00:00Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+</urlset>

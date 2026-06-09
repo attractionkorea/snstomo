@@ -1,0 +1,46 @@
+# Apache 서버용 SPA 라우팅 설정
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  
+  # 정적 파일과 디렉토리는 그대로 서빙
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  
+  # sitemap.xml과 robots.txt는 직접 서빙
+  RewriteRule ^(sitemap\.xml|robots\.txt)$ - [L]
+  
+  # 나머지 모든 요청은 index.html로
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# MIME 타입 설정
+<IfModule mod_mime.c>
+  AddType application/xml .xml
+  AddType text/plain .txt
+  AddType image/svg+xml .svg
+</IfModule>
+
+# 보안 헤더
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "DENY"
+  Header set X-XSS-Protection "1; mode=block"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  
+  # sitemap.xml 캐싱
+  <FilesMatch "sitemap\.xml">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+  
+  # robots.txt 캐싱
+  <FilesMatch "robots\.txt">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# Gzip 압축
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+</IfModule>

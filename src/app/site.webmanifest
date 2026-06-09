@@ -1,0 +1,86 @@
+{
+  "name": "SNSTOMO - Instagram フォロワー購入サービス",
+  "short_name": "SNSTOMO",
+  "description": "【日本最安値¥15】Instagram・YouTube・TikTok等14プラットフォーム対応のSNSマーケティングサービス。BAN実績0件・24時間日本語サポート・段階的自然増加で安心安全。",
+  "icons": [
+    {
+      "src": "/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-32x32.png", 
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#2563eb",
+  "background_color": "#ffffff",
+  "lang": "ja",
+  "dir": "ltr",
+  "scope": "/",
+  "orientation": "portrait-primary",
+  "categories": ["business", "productivity", "social"],
+  "screenshots": [
+    {
+      "src": "/screenshot-mobile.png",
+      "sizes": "320x640",
+      "type": "image/png",
+      "platform": "narrow"
+    },
+    {
+      "src": "/screenshot-desktop.png", 
+      "sizes": "1280x720",
+      "type": "image/png",
+      "platform": "wide"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Instagram フォロワー購入",
+      "short_name": "Instagram",
+      "description": "Instagram フォロワーを安全に購入",
+      "url": "/#services?platform=instagram",
+      "icons": [{ "src": "/instagram-icon.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "YouTube 登録者購入", 
+      "short_name": "YouTube",
+      "description": "YouTube 登録者を自然に増加",
+      "url": "/#services?platform=youtube",
+      "icons": [{ "src": "/youtube-icon.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "TikTok フォロワー購入",
+      "short_name": "TikTok", 
+      "description": "TikTok フォロワーを効果的に増加",
+      "url": "/#services?platform=tiktok",
+      "icons": [{ "src": "/tiktok-icon.png", "sizes": "96x96" }]
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://snstomo.com/"
+    }
+  ],
+  "prefer_related_applications": false
+}

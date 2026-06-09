@@ -1,0 +1,80 @@
+# 🔥 Instagram・YouTube・TikTokフォロワー購入サービス SNSTOMO
+# 日本最安値¥15から BAN実績0件の安全なSNSマーケティング
+
+User-agent: *
+Allow: /
+Crawl-delay: 1
+
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Googlebot-News
+Allow: /
+Crawl-delay: 0
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 1
+
+User-agent: Yandex
+Allow: /
+Crawl-delay: 1
+
+User-agent: DuckDuckBot
+Allow: /
+Crawl-delay: 1
+
+User-agent: facebookexternalhit
+Allow: /
+Crawl-delay: 0
+
+User-agent: Twitterbot
+Allow: /
+Crawl-delay: 0
+
+User-agent: msnbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: ia_archiver
+Allow: /
+Crawl-delay: 1
+
+# 🔥 허용할 리소스 명시
+Allow: /styles/
+Allow: /components/
+Allow: /*.css
+Allow: /*.js
+Allow: /*.woff2
+Allow: /*.png
+Allow: /*.jpg
+Allow: /*.jpeg
+Allow: /*.webp
+Allow: /*.svg
+Allow: /*.ico
+
+# 🔥 차단할 파일/디렉토리
+Disallow: /node_modules/
+Disallow: /src/
+Disallow: /.git/
+Disallow: /.vscode/
+Disallow: /package.json
+Disallow: /package-lock.json
+Disallow: /vite.config.js
+Disallow: /tsconfig.json
+Disallow: /*.log
+Disallow: /temp/
+Disallow: /cache/
+Disallow: /guidelines/
+
+Sitemap: https://www.snstomo.jp/sitemap.xml
+
+# 🎯 주요 키워드 - SEO 최적화
+# Instagram フォロワー購入 YouTube 登録者購入 TikTok フォロワー購入
+# SNSマーケティング ソーシャルメディア成長 フォロワー増加サービス
+# BAN実績0件 日本最安値 実在アカウント 自然増加 24時間サポート

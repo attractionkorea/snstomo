@@ -1,0 +1,202 @@
+# 🔥 SNSTOMO SEO 최적화 - 검색엔진 친화적 설정
+
+# UTF-8 인코딩 강제
+AddDefaultCharset UTF-8
+
+# 검색엔진 봇을 위한 최적화된 헤더
+<IfModule mod_headers.c>
+    # 🔥 확장된 검색엔진 봇 감지
+    SetEnvIf User-Agent ".*Googlebot.*" search_engine
+    SetEnvIf User-Agent ".*Google.*" search_engine
+    SetEnvIf User-Agent ".*bingbot.*" search_engine
+    SetEnvIf User-Agent ".*Bing.*" search_engine  
+    SetEnvIf User-Agent ".*Slurp.*" search_engine
+    SetEnvIf User-Agent ".*Yahoo.*" search_engine
+    SetEnvIf User-Agent ".*Yandex.*" search_engine
+    SetEnvIf User-Agent ".*DuckDuck.*" search_engine
+    SetEnvIf User-Agent ".*facebookexternalhit.*" search_engine
+    SetEnvIf User-Agent ".*Twitterbot.*" search_engine
+    SetEnvIf User-Agent ".*msnbot.*" search_engine
+    SetEnvIf User-Agent ".*Applebot.*" search_engine
+    SetEnvIf User-Agent ".*ia_archiver.*" search_engine
+    SetEnvIf User-Agent ".*bot.*" search_engine
+    SetEnvIf User-Agent ".*crawler.*" search_engine
+    SetEnvIf User-Agent ".*spider.*" search_engine
+    
+    # 🚨 CRITICAL: 강제 인덱싱 헤더 (noindex 완전 방지)
+    Header always set X-Robots-Tag "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" env=search_engine
+    Header always unset X-Robots-Tag "noindex" env=search_engine
+    Header always set Cache-Control "public, max-age=86400, must-revalidate" env=search_engine
+    Header always set Vary "User-Agent" env=search_engine
+    Header always set X-UA-Compatible "IE=edge" env=search_engine
+    
+    # 🔥 콘텐츠 및 인코딩 최적화
+    Header always set Content-Type "text/html; charset=utf-8" env=search_engine
+    Header always set X-Content-Type-Options "nosniff" env=search_engine
+    Header always set Accept-Ranges "bytes" env=search_engine
+    
+    # 🔥 추가 SEO 헤더
+    Header always set X-Frame-Options "SAMEORIGIN" env=search_engine
+    Header always set Referrer-Policy "origin-when-cross-origin" env=search_engine
+    
+    # 일반 사용자를 위한 헤더  
+    Header set Cache-Control "no-cache, must-revalidate" env=!search_engine
+</IfModule>
+
+# GZIP 압축 (검색엔진 크롤링 속도 향상)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE application/xml
+</IfModule>
+
+# 🔥 완전한 MIME 타입 최적화
+<IfModule mod_mime.c>
+    AddType text/html .html
+    AddType application/javascript .js
+    AddType text/css .css
+    AddType application/xml .xml
+    AddType text/xml .xml
+    AddType application/json .json
+    AddType application/ld+json .jsonld
+    AddType text/cache-manifest .appcache
+    AddType application/manifest+json .webmanifest
+    AddType image/webp .webp
+    AddType font/woff2 .woff2
+    AddType font/woff .woff
+    AddType application/font-woff .woff
+    AddType application/font-woff2 .woff2
+</IfModule>
+
+# 🔥 브라우저 캐싱 최적화 (PageSpeed 개선)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # HTML (검색엔진용 즉시 캐시 무효화)
+    ExpiresByType text/html "access plus 1 hour"
+    
+    # CSS, JS (버전 관리)
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    
+    # 이미지 (장기 캐싱)
+    ExpiresByType image/png "access plus 6 months"
+    ExpiresByType image/jpg "access plus 6 months"
+    ExpiresByType image/jpeg "access plus 6 months"
+    ExpiresByType image/gif "access plus 6 months"
+    ExpiresByType image/webp "access plus 6 months"
+    ExpiresByType image/svg+xml "access plus 6 months"
+    ExpiresByType image/x-icon "access plus 1 year"
+    
+    # 폰트 (장기 캐싱)
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType application/font-woff "access plus 1 year"
+    ExpiresByType application/font-woff2 "access plus 1 year"
+    
+    # 기타 리소스
+    ExpiresByType application/pdf "access plus 1 month"
+    ExpiresByType application/manifest+json "access plus 1 week"
+</IfModule>
+
+# 🔥 ETag 최적화
+<IfModule mod_headers.c>
+    # 검색엔진용 강화된 캐시 제어
+    <FilesMatch "\.(html)$">
+        Header set Cache-Control "public, max-age=3600, must-revalidate"
+        Header set Vary "User-Agent, Accept-Encoding"
+    </FilesMatch>
+    
+    # 정적 리소스용 장기 캐싱
+    <FilesMatch "\.(css|js|png|jpg|jpeg|gif|webp|svg|ico|woff|woff2)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+        Header unset ETag
+    </FilesMatch>
+    
+    # 압축 설정
+    <FilesMatch "\.(html|css|js|json|xml)$">
+        Header append Vary: Accept-Encoding
+    </FilesMatch>
+</IfModule>
+
+# 🔥 완전한 URL 리라이팅 및 리다이렉트
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # 🔥 HTTPS 강제 리다이렉트 (SEO 필수)
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    
+    # 🔥 www 없는 도메인으로 정규화 (중복 콘텐츠 방지)
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    RewriteRule ^(.*)$ https://%1%{REQUEST_URI} [R=301,L]
+    
+    # 🔥 trailing slash 정규화
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_URI} !(.*)/$
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1/ [L,R=301]
+    
+    # robots.txt와 sitemap.xml 직접 서빙
+    RewriteRule ^robots\.txt$ robots.txt [L]
+    RewriteRule ^sitemap\.xml$ sitemap.xml [L]
+    RewriteRule ^site\.webmanifest$ site.webmanifest [L]
+    
+    # 🔥 SEO 친화적 URL 라우팅
+    RewriteRule ^instagram/?$ /#services?platform=instagram [L,R=302]
+    RewriteRule ^youtube/?$ /#services?platform=youtube [L,R=302]
+    RewriteRule ^tiktok/?$ /#services?platform=tiktok [L,R=302]
+    RewriteRule ^twitter/?$ /#services?platform=twitter [L,R=302]
+    RewriteRule ^pricing/?$ /#pricing [L,R=302]
+    RewriteRule ^faq/?$ /#faq [L,R=302]
+    RewriteRule ^blog/?$ /#blog [L,R=302]
+    RewriteRule ^contact/?$ /#contact [L,R=302]
+    
+    # 🔥 오래된 URL 리다이렉트 (SEO 가치 보존)
+    RewriteRule ^followers/?$ /#services [L,R=301]
+    RewriteRule ^buy-followers/?$ /#services [L,R=301]
+    RewriteRule ^sns-marketing/?$ / [L,R=301]
+    
+    # SPA를 위한 설정 (모든 경로를 index.html로)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} !^/api/
+    RewriteRule . /index.html [L]
+</IfModule>
+
+# 🔥 에러 페이지 최적화 (SEO 개선)
+ErrorDocument 404 /index.html
+ErrorDocument 403 /index.html
+ErrorDocument 500 /index.html
+
+# 🔥 보안 강화 (Core Web Vitals 개선)
+<IfModule mod_headers.c>
+    # Content Security Policy
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:;"
+    
+    # 추가 보안 헤더
+    Header always set X-Frame-Options "DENY"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# 🔥 파일 접근 제한 (보안 강화)
+<Files ~ "\.(env|log|md|json|lock|yml|yaml|git)$">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# node_modules 및 소스 파일 접근 차단
+RedirectMatch 404 /node_modules/
+RedirectMatch 404 /src/
+RedirectMatch 404 /\.git/
+RedirectMatch 404 /\.vscode/
+RedirectMatch 404 /package\.json
+RedirectMatch 404 /package-lock\.json
+RedirectMatch 404 /vite\.config\.js
+RedirectMatch 404 /tsconfig\.json
